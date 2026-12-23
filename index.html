@@ -1,191 +1,123 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Heart Scanner ❤️</title>
-
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(135deg,#090d20,#17113b,#071c32);
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.container {
-  width: 100%;
-  max-width: 420px;
-  text-align: center;
-  background: rgba(255,255,255,.08);
-  padding: 25px;
-  border: 1px solid #45416c;
-  border-radius: 25px;
-  box-shadow: 0 0 35px #6d36a855;
-}
-
-h1 {
-  color: #ff5c91;
-  font-size: 27px;
-}
-
-.subtitle {
-  color: #bcbdd5;
-  font-size: 13px;
-}
-
-.camera {
-  position: relative;
-  width: 100%;
-  height: 260px;
-  background: #080d1c;
-  border-radius: 18px;
-  overflow: hidden;
-  margin: 20px 0;
-  border: 2px solid #6555bb;
-}
-
-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scaleX(-1);
-}
-
-.scan-line {
-  display: none;
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: #00f5ff;
-  box-shadow: 0 0 20px #00f5ff;
-  animation: scan 2s linear infinite;
-}
-
-@keyframes scan {
-  from {top: 0;}
-  to {top: 100%;}
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(90deg,#ff3d83,#873bff);
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 10px;
-}
-
-button:disabled {
-  opacity: .6;
-}
-
-#result {
-  display: none;
-  margin-top: 22px;
-  padding: 20px;
-  background: #171b38;
-  border-radius: 15px;
-  border: 1px solid #ff5c91;
-}
-
-.rate {
-  font-size: 38px;
-  color: #ff608d;
-  font-weight: bold;
-}
-
-#message {
-  color: #ffb6d0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.note {
-  font-size: 10px;
-  color: #999bb5;
-  margin-top: 20px;
-}
+:root{--paper:#fffafa;--grid:#f6cdd2;--ink:#13294b;--red:#e0233a;--screen:#0c1b33;--green:#38f58a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:18px;text-align:center;
+  font-family:Outfit,system-ui,sans-serif;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px}
+main{width:100%;max-width:400px}
+header{background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:6px 6px 0 var(--ink)}
+h1{font-size:30px;font-weight:800;line-height:1.1}
+.subtitle{font-size:13px;margin-top:4px}
+.monitor{margin-top:22px;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:10px;box-shadow:6px 6px 0 var(--ink)}
+.screen{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:var(--screen)}
+video{position:relative;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.idle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:76px}
+.frame{position:absolute;inset:22px;border:4px solid var(--green);border-radius:14px;pointer-events:none;
+  -webkit-mask:conic-gradient(#000 0 0) 0 0/44px 44px no-repeat,conic-gradient(#000 0 0) 100% 0/44px 44px no-repeat,
+  conic-gradient(#000 0 0) 0 100%/44px 44px no-repeat,conic-gradient(#000 0 0) 100% 100%/44px 44px no-repeat}
+.scan-line{display:none;position:absolute;left:0;width:100%;height:3px;background:var(--green);
+  box-shadow:0 0 20px 5px var(--green);animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:5%}to{top:95%}}
+.ecg{width:100%;height:46px;display:block;margin-top:8px;background:var(--screen);border-radius:12px}
+.ecg path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-dasharray:100}
+.scanning .ecg path{animation:draw 1.6s linear infinite}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:-100}}
+#status{margin:20px 0 8px;font-weight:600;font-size:17px}
+.bar{height:12px;border:2px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden;visibility:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+.scanning .bar{visibility:visible}
+.scanning .bar i{width:100%;transition:width 5s linear}
+button{width:100%;margin-top:14px;padding:15px;border:3px solid var(--ink);border-radius:14px;cursor:pointer;
+  font:800 18px Outfit,system-ui,sans-serif;background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--red)}
+button:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--red)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button:disabled{opacity:.55;cursor:wait}
+#result{display:none;margin-top:24px;padding:20px;background:#fff;border:3px dashed var(--ink);border-radius:8px;animation:print .7s ease-out}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.rate{font-size:64px;font-weight:800;color:var(--red);line-height:1.2}
+.small{font-size:13px}
+#message{margin-top:12px;font:700 25px/1.3 Caveat,cursive;transform:rotate(-2deg)}
+.note{margin-top:22px;font-size:11px;background:var(--paper);padding:6px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+body{color:#fff;background:radial-gradient(circle at 10% 10%,#ff3d7f99,transparent 45%),radial-gradient(circle at 95% 35%,#7b4dffaa,transparent 50%),radial-gradient(circle at 30% 100%,#00c2d199,transparent 50%),#0b1026;background-attachment:fixed}
+.monitor,#result{color:var(--ink)}
+button{background:linear-gradient(90deg,#ff2e63,#8b3dff);border-color:#fff;box-shadow:0 8px 22px #0007}
+button:active{transform:translateY(3px);box-shadow:0 3px 10px #0007}
+button:focus-visible{outline-color:#38f58a}
+header,.monitor{box-shadow:0 12px 30px #0008}
+.bar{border-color:#fff;background:#ffffff33}
+.note{background:#0006;color:#fff}
 </style>
 </head>
-
 <body>
 
-<div class="container">
+<main id="app">
+  <header>
+    <h1>❤️ AI Heart Scanner</h1>
+    <p class="subtitle">Advanced Artificial Intelligence Detection System</p>
+  </header>
 
-<h1>❤️ AI HEART SCANNER</h1>
-<p class="subtitle">Advanced Artificial Intelligence Detection System</p>
+  <div class="monitor">
+    <div class="screen">
+      <div class="idle">📷</div>
+      <video id="video" autoplay playsinline muted></video>
+      <div class="frame"></div>
+      <div class="scan-line" id="scanLine"></div>
+    </div>
+    <svg class="ecg" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="100" d="M0 25H70L80 18L90 25H110L122 4L136 46L148 25H190L200 15L212 25H300"/>
+    </svg>
+  </div>
 
-<div class="camera">
-  <video id="video" autoplay playsinline muted></video>
-  <div class="scan-line" id="scanLine"></div>
-</div>
+  <p id="status" aria-live="polite">Ready to scan your face...</p>
+  <div class="bar"><i></i></div>
+  <button id="startBtn" onclick="startScan()">📸 Start Face Scan</button>
 
-<p id="status">Ready to scan your face...</p>
+  <div id="result">
+    <h2>🩺 Your Heart Report</h2>
+    <div class="rate" id="rate">98 BPM</div>
+    <p class="small">Heart Rate (Simulated)</p>
+    <p id="message"></p>
+    <button onclick="resetScan()">Scan Again</button>
+  </div>
 
-<button id="startBtn" onclick="startScan()">
-  📸 START FACE SCAN
-</button>
-
-<div id="result">
-  <h2>SCAN COMPLETE ❤️</h2>
-  <div class="rate" id="rate">98 BPM</div>
-  <p>Heart Rate (Simulated)</p>
-  <p id="message"></p>
-  <button onclick="resetScan()">SCAN AGAIN</button>
-</div>
-
-<p class="note">
-This is a fun prank demo. Heart rate is randomly generated,
-not medically measured. Camera video is not uploaded or saved.
-</p>
-
-</div>
+  <p class="note">This is a fun prank demo. Heart rate is randomly generated,
+  not medically measured. Camera video is not uploaded or saved.</p>
+</main>
 
 <script>
+const $ = id => document.getElementById(id);
 let stream = null;
 
 async function startScan() {
-  const video = document.getElementById("video");
-  const status = document.getElementById("status");
-  const scanLine = document.getElementById("scanLine");
-  const result = document.getElementById("result");
-  const startBtn = document.getElementById("startBtn");
-
-  result.style.display = "none";
+  const video = $("video"), status = $("status"), startBtn = $("startBtn");
+  $("result").style.display = "none";
+  startBtn.disabled = true;
 
   try {
     stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: "user" },
       audio: false
     });
-
     video.srcObject = stream;
 
     status.innerText = "AI is scanning your face...";
-    scanLine.style.display = "block";
-    startBtn.disabled = true;
+    $("scanLine").style.display = "block";
+    $("app").classList.add("scanning");
 
     setTimeout(() => {
-      scanLine.style.display = "none";
+      $("scanLine").style.display = "none";
+      $("app").classList.remove("scanning");
 
       const bpm = Math.floor(Math.random() * 81) + 65;
-
       const messages = [
         "❤️ Someone is making you nervous!",
         "💘 Love detected in your system!",
@@ -194,34 +126,27 @@ async function startScan() {
         "🤖 AI says: Too much excitement detected!"
       ];
 
-      document.getElementById("rate").innerText =
-        bpm + " BPM";
-
-      document.getElementById("message").innerText =
-        messages[Math.floor(Math.random() * messages.length)];
-
+      $("rate").innerText = bpm + " BPM";
+      $("message").innerText = messages[Math.floor(Math.random() * messages.length)];
       status.innerText = "Face scan completed!";
-      result.style.display = "block";
+      $("result").style.display = "block";
+      $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
       startBtn.disabled = false;
 
       stream.getTracks().forEach(track => track.stop());
       stream = null;
-
     }, 5000);
 
   } catch (error) {
-    status.innerText =
-      "Camera permission denied or camera unavailable.";
+    status.innerText = "Camera permission denied or camera unavailable.";
     startBtn.disabled = false;
   }
 }
 
 function resetScan() {
-  document.getElementById("result").style.display = "none";
-  document.getElementById("status").innerText =
-    "Ready to scan your face...";
+  $("result").style.display = "none";
+  $("status").innerText = "Ready to scan your face...";
 }
 </script>
-
 </body>
 </html>
