@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Heart Scanner ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#090d20,#17113b,#071c32);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  background: rgba(255,255,255,.08);
+  padding: 25px;
+  border: 1px solid #45416c;
+  border-radius: 25px;
+  box-shadow: 0 0 35px #6d36a855;
+}
+
+h1 {
+  color: #ff5c91;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #bcbdd5;
+  font-size: 13px;
+}
+
+.camera {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: #080d1c;
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 20px 0;
+  border: 2px solid #6555bb;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.scan-line {
+  display: none;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #00f5ff;
+  box-shadow: 0 0 20px #00f5ff;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  from {top: 0;}
+  to {top: 100%;}
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#ff3d83,#873bff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+#result {
+  display: none;
+  margin-top: 22px;
+  padding: 20px;
+  background: #171b38;
+  border-radius: 15px;
+  border: 1px solid #ff5c91;
+}
+
+.rate {
+  font-size: 38px;
+  color: #ff608d;
+  font-weight: bold;
+}
+
+#message {
+  color: #ffb6d0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.note {
+  font-size: 10px;
+  color: #999bb5;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ AI HEART SCANNER</h1>
+<p class="subtitle">Advanced Artificial Intelligence Detection System</p>
+
+<div class="camera">
+  <video id="video" autoplay playsinline muted></video>
+  <div class="scan-line" id="scanLine"></div>
+</div>
+
+<p id="status">Ready to scan your face...</p>
+
+<button id="startBtn" onclick="startScan()">
+  📸 START FACE SCAN
+</button>
+
+<div id="result">
+  <h2>SCAN COMPLETE ❤️</h2>
+  <div class="rate" id="rate">98 BPM</div>
+  <p>Heart Rate (Simulated)</p>
+  <p id="message"></p>
+  <button onclick="resetScan()">SCAN AGAIN</button>
+</div>
+
+<p class="note">
+This is a fun prank demo. Heart rate is randomly generated,
+not medically measured. Camera video is not uploaded or saved.
+</p>
+
+</div>
+
+<script>
+let stream = null;
+
+async function startScan() {
+  const video = document.getElementById("video");
+  const status = document.getElementById("status");
+  const scanLine = document.getElementById("scanLine");
+  const result = document.getElementById("result");
+  const startBtn = document.getElementById("startBtn");
+
+  result.style.display = "none";
+
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+
+    video.srcObject = stream;
+
+    status.innerText = "AI is scanning your face...";
+    scanLine.style.display = "block";
+    startBtn.disabled = true;
+
+    setTimeout(() => {
+      scanLine.style.display = "none";
+
+      const bpm = Math.floor(Math.random() * 81) + 65;
+
+      const messages = [
+        "❤️ Someone is making you nervous!",
+        "💘 Love detected in your system!",
+        "😂 Your heart is running in turbo mode!",
+        "😍 Someone special is on your mind!",
+        "🤖 AI says: Too much excitement detected!"
+      ];
+
+      document.getElementById("rate").innerText =
+        bpm + " BPM";
+
+      document.getElementById("message").innerText =
+        messages[Math.floor(Math.random() * messages.length)];
+
+      status.innerText = "Face scan completed!";
+      result.style.display = "block";
+      startBtn.disabled = false;
+
+      stream.getTracks().forEach(track => track.stop());
+      stream = null;
+
+    }, 5000);
+
+  } catch (error) {
+    status.innerText =
+      "Camera permission denied or camera unavailable.";
+    startBtn.disabled = false;
+  }
+}
+
+function resetScan() {
+  document.getElementById("result").style.display = "none";
+  document.getElementById("status").innerText =
+    "Ready to scan your face...";
+}
+</script>
+
+</body>
+</html>
